@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Auralis — The Five Relics · Open World Adventure</title>
+<meta name="description" content="Explore five biomes, follow the quest chain, fight monsters and defeat the Frost Guardian in this open-world browser RPG.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #14202e; }
+  #game { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  .touch { display: none; position: fixed; z-index: 10; user-select: none; -webkit-user-select: none; }
+  .touch button {
+    width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,248,231,.55);
+    background: rgba(16,22,18,.5); color: #fff8e7; font: 800 15px system-ui, sans-serif;
+    touch-action: none;
+  }
+  .touch button:active { background: rgba(246,196,83,.75); color: #5c3d05; }
+  #pad { left: 18px; bottom: 84px; width: 180px; height: 180px; }
+  #pad button { position: absolute; }
+  #pad [data-touch="up"] { left: 61px; top: 0; }
+  #pad [data-touch="down"] { left: 61px; bottom: 0; }
+  #pad [data-touch="left"] { left: 0; top: 61px; }
+  #pad [data-touch="right"] { right: 0; top: 61px; }
+  #acts { right: 18px; bottom: 84px; width: 196px; height: 180px; }
+  #acts button { position: absolute; width: 66px; height: 66px; }
+  #acts [data-touch="attack"] { right: 0; top: 52px; background: rgba(192,57,43,.55); }
+  #acts [data-touch="talk"] { right: 78px; top: 0; }
+  #acts [data-touch="potion"] { right: 78px; bottom: 0; }
+  #acts [data-touch="map"] { right: 0; top: 0; width: 54px; height: 54px; }
+  #acts [data-touch="confirm"] { right: 0; bottom: 0; width: 54px; height: 54px; background: rgba(246,196,83,.55); color: #5c3d05; }
+  @media (pointer: coarse) { .touch { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="touch" id="pad">
+  <button data-touch="up" aria-label="Move up">▲</button>
+  <button data-touch="down" aria-label="Move down">▼</button>
+  <button data-touch="left" aria-label="Move left">◀</button>
+  <button data-touch="right" aria-label="Move right">▶</button>
+</div>
+<div class="touch" id="acts">
+  <button data-touch="attack" aria-label="Attack">ATK</button>
+  <button data-touch="talk" aria-label="Talk">TALK</button>
+  <button data-touch="potion" aria-label="Potion">HP</button>
+  <button data-touch="map" aria-label="Map">MAP</button>
+  <button data-touch="confirm" aria-label="Confirm">OK</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
